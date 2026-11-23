@@ -92,7 +92,7 @@ export default function Hero({ foto: arquivo }: { foto: string | null }) {
     <section
       ref={secao}
       id="hero"
-      className="relative min-h-svh overflow-hidden bg-[radial-gradient(120%_90%_at_72%_30%,#0b2d6b_0%,#07193f_45%,#050f26_100%)]"
+      className="relative min-h-svh max-lg:min-h-[max(100svh,47rem)] overflow-hidden bg-[radial-gradient(120%_90%_at_72%_30%,#0b2d6b_0%,#07193f_45%,#050f26_100%)]"
       aria-label="Apresentação"
     >
       <BuildingNight />
@@ -105,7 +105,7 @@ export default function Hero({ foto: arquivo }: { foto: string | null }) {
       <div
         ref={brilho}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[var(--lb)] right-[1%] h-[78%] w-[52%] max-lg:right-[-10%] max-lg:h-[58%] max-lg:w-[100%]"
+        className="pointer-events-none absolute bottom-0 right-[1%] h-[78%] w-[52%] max-lg:right-[-10%] max-lg:h-[58%] max-lg:w-[100%]"
         style={{ transform: "translate3d(calc(var(--mx, 0) * 26px), calc(var(--my, 0) * 16px), 0)", transition: "transform 0.9s var(--e-out)" }}
       >
         <div className="h-full w-full rounded-full bg-[radial-gradient(closest-side,rgba(61,139,255,.55),rgba(61,139,255,.12)_65%,transparent)] blur-2xl" style={{ animation: "respira 6s ease-in-out infinite" }} />
@@ -113,7 +113,7 @@ export default function Hero({ foto: arquivo }: { foto: string | null }) {
 
       {/* pessoa (sem fundo) */}
       <div
-        className="pointer-events-none absolute bottom-[var(--lb)] right-[3vw] z-[5] flex h-[calc(100svh-var(--lb)-max(var(--lb),var(--header-h))-1.25rem)] items-end justify-end max-lg:right-1/2 max-lg:h-[min(40svh,96vw)] max-lg:translate-x-1/2"
+        className="pointer-events-none absolute bottom-0 right-[3vw] z-[5] flex h-[calc(100svh-max(var(--lb),var(--header-h))-1.25rem)] items-end justify-end max-lg:right-1/2 max-lg:h-[calc(min(40svh,96vw)+var(--lb))] max-lg:translate-x-1/2"
       >
         <div className="t-foto relative flex h-full items-end" style={{ ["--d" as string]: "0.5s" }}>
           <div
@@ -132,7 +132,7 @@ export default function Hero({ foto: arquivo }: { foto: string | null }) {
                 onError={() => setSemFoto(true)}
                 fetchPriority="high"
                 decoding="async"
-                className="h-full w-auto max-w-[56vw] object-contain object-bottom drop-shadow-[0_20px_60px_rgba(5,15,38,.7)] max-lg:max-w-[96vw]"
+                className="foto-fade h-full w-auto max-w-[56vw] object-contain object-bottom drop-shadow-[0_20px_60px_rgba(5,15,38,.7)] max-lg:max-w-[96vw]"
               />
             )}
           </div>

@@ -184,6 +184,15 @@ h3 {
 .carretel-pausa:hover .carretel,
 .carretel-pausa:focus-within .carretel { animation-play-state: paused; }
 
+/* foto da pessoa (busto): dissolve a base na noite em vez de um corte reto.
+   A barra do letterbox cobre os últimos --lb px no topo da página; o degradê
+   termina na borda real do hero, então nunca aparece corte ao rolar. */
+.foto-fade {
+  --fade-ini: calc(100% - var(--lb) - 13svh);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--fade-ini), rgba(0, 0, 0, 0.5) calc(100% - var(--lb) * 0.5), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 var(--fade-ini), rgba(0, 0, 0, 0.5) calc(100% - var(--lb) * 0.5), transparent 100%);
+}
+
 /* vignette nas bordas */
 .vignette {
   position: fixed;
