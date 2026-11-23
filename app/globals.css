@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* ───────────── DESIGN TOKENS · GILTEC ─────────────
+   Azul do logo oficial extraído do PNG: #1F4890 */
+:root {
+  /* cores */
+  --c-azul: #1f4890;          /* azul Giltec (logo) */
+  --c-azul-marinho: #0b2d6b;  /* uniforme / fundos médios */
+  --c-abismo: #050f26;        /* fundo de cena (noite) */
+  --c-gelo: #3d8bff;          /* destaques, brilhos */
+  --c-ciano: #7fd4ff;         /* ar frio, partículas */
+  --c-branco: #ffffff;
+  --c-nevoa: #c9d6ea;         /* textos secundários */
+
+  /* tipografia */
+  --f-titulo: var(--font-titulo), "Inter Tight", system-ui, sans-serif;
+  --f-texto: var(--font-texto), Inter, system-ui, sans-serif;
+  --f-display: var(--font-display), "Bebas Neue", Impact, sans-serif;
+
+  /* espaçamento (escala 4 px) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+
+  /* easings (equivalentes a power3.inOut / expo.out do GSAP) */
+  --e-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* letterbox 2.39:1 — espessura final de cada barra (paisagem) ou faixa discreta (retrato) */
+  --lb: max(0px, calc((100svh - 100vw / 2.39) / 2));
+  --header-h: 72px;
+}
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --lb: 4svh;
+  }
+}
+
+@theme inline {
+  --color-azul: var(--c-azul);
+  --color-marinho: var(--c-azul-marinho);
+  --color-abismo: var(--c-abismo);
+  --color-gelo: var(--c-gelo);
+  --color-ciano: var(--c-ciano);
+  --color-nevoa: var(--c-nevoa);
+  --font-titulo: var(--f-titulo);
+  --font-sans: var(--f-texto);
+  --font-display: var(--f-display);
+}
+
+html {
+  background: var(--c-abismo);
+  color-scheme: dark;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--c-abismo);
+  color: var(--c-branco);
+  font-family: var(--f-texto);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--c-gelo);
+  color: var(--c-abismo);
+}
+
+/* foco visível (acessibilidade AA) */
+:focus-visible {
+  outline: 2px solid var(--c-ciano);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--c-branco);
+  color: var(--c-abismo);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+.sr-only-skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ───────────── FILM GRAIN (SVG turbulence animado) ───────────── */
+.grain {
+  position: fixed;
+  inset: -6%;
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform; /* camada própria: o ruído anda na GPU, sem repintar a página */
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────── LETTERBOX: abertura de filme em CSS puro ───────── */
+@property --abre {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes abre-filme {
+  from { --abre: 0; }
+  to { --abre: 1; }
+}
+.lb-barra {
+  position: fixed;
+  left: 0;
+  z-index: 95;
+  width: 100%;
+  height: 50svh;
+  background: #000;
+  pointer-events: none;
+  will-change: transform;
+  animation: abre-filme 2.2s var(--e-out) 0.15s both;
+}
+.lb-topo {
+  top: 0;
+  transform: translate3d(0, calc((-50svh + var(--lb) * (1 - var(--lbp, 0))) * var(--abre)), 0);
+}
+.lb-base {
+  bottom: 0;
+  transform: translate3d(0, calc((50svh - var(--lb) * (1 - var(--lbp, 0))) * var(--abre)), 0);
+}
+
+/* ───────── movimento contínuo (por tempo, sem depender de rolagem) ───────── */
+@keyframes flutua { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+@keyframes respira { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.08); } }
+@keyframes passo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes carretel { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes sobe-brilho { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+/* entradas do hero: CSS puro, rodam na primeira pintura (sem esperar JavaScript) */
+@keyframes sobe-palavra { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes entra { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: none; } }
+@keyframes entra-foto { from { opacity: 0; transform: translate3d(48px, 36px, 0) scale(0.96); } to { opacity: 1; transform: none; } }
+.t-palavra { display: inline-block; animation: sobe-palavra 1.3s var(--e-out) var(--d, 0s) both; }
+.t-entra { animation: entra 1.2s var(--e-out) var(--d, 0s) both; }
+.t-foto { animation: entra-foto 1.8s var(--e-out) var(--d, 0s) both; }
+.carretel { animation: carretel 70s linear infinite; }
+.carretel-pausa:hover .carretel,
+.carretel-pausa:focus-within .carretel { animation-play-state: paused; }
+
+/* vignette nas bordas */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  pointer-events: none;
+  background: radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(2, 6, 16, 0.65) 100%);
+}
+
+/* cursor customizado só em dispositivos com mouse */
+@media (hover: hover) and (pointer: fine) {
+  html.cursor-on,
+  html.cursor-on a,
+  html.cursor-on button {
+    cursor: none;
+  }
+}
+
+/* pulso do botão flutuante */
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 rgba(61, 139, 255, 0.55); }
+  70% { box-shadow: 0 0 0 18px rgba(61, 139, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 139, 255, 0); }
+}
+
+@keyframes linha-ar {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(260%); }
+}
+
+/* seções longas do fim da página: o navegador só calcula layout/pintura perto da viewport */
+.cv-obras { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+.cv-depo { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.cv-lojas { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+.cv-cta { content-visibility: auto; contain-intrinsic-size: auto 950px; }
+
+/* janelas do prédio do hero: apagadas → acesas com atraso individual (CSS puro) */
+.janela { opacity: 0.05; transition: opacity 0.7s ease-out var(--d, 0s); }
+svg[data-ligado] .janela[data-acesa="1"] { opacity: var(--o, 0.5); }
+
+/* ───────── micro-animações dos ícones de serviço ───────── */
+.ic-desenha { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ic-desenha 3.4s var(--e-inout) infinite; }
+@keyframes ic-desenha { 0% { stroke-dashoffset: 1; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.ic-fluxo { animation: ic-fluxo 1.4s linear infinite; }
+@keyframes ic-fluxo { to { stroke-dashoffset: -18; } }
+.ic-gira { animation: ic-gira 2.4s linear infinite; }
+.ic-gira-lento { animation: ic-gira 9s linear infinite; }
+@keyframes ic-gira { to { transform: rotate(360deg); } }
+.ic-pisca { animation: ic-pisca 1.8s ease-in-out infinite; }
+@keyframes ic-pisca { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.ic-balanca { animation: ic-balanca 1.6s ease-in-out infinite; }
+@keyframes ic-balanca { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.ic-gota { animation: ic-gota 2.6s var(--e-inout) infinite; }
+@keyframes ic-gota { 0% { transform: translateY(-6px); opacity: 0.2; } 40% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(5px); opacity: 0.9; } }
+
+/* lightbox: Ken Burns */
+@keyframes kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, -1.5%); } }
+
+/* subtítulos de depoimentos / créditos subindo */
+@keyframes legenda-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* movimento reduzido: versão estática elegante */
+@media (prefers-reduced-motion: reduce) {
+  .carretel { animation: none; }
+  .carretel-pausa { overflow-x: auto; }
+  .dup { display: none; }
+  .grain {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
