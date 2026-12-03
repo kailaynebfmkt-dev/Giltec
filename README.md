@@ -23,6 +23,9 @@ Para testar o build de produção localmente com esse arquivo: `GILTEC_DB_LOCAL=
 
 ## Publicar na Vercel (banco online)
 
+**Em uso desde 12/2026:** banco Postgres **Neon** (plano grátis), recurso `giltec-leads`, que cria `DATABASE_URL`.
+As tabelas são criadas sozinhas no primeiro uso. O Upstash abaixo é só uma alternativa.
+
 1. Na Vercel, importe o repositório do GitHub.
 2. No projeto, abra **Storage** e conecte um banco **Upstash Redis**. A integração cria sozinha
    `KV_REST_API_URL` e `KV_REST_API_TOKEN` (também são aceitos `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).

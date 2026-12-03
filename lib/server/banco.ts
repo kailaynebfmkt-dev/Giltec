@@ -1,12 +1,14 @@
 /**
  * Banco de dados dos leads e usuários. SÓ SERVIDOR.
  *
- * Produção: Redis online da Upstash, via API REST (integração "Upstash Redis" da Vercel).
+ * Produção: Postgres online da Neon (integração "Neon" da Vercel, variável DATABASE_URL).
+ *           Também aceita Redis da Upstash via API REST, se as variáveis dele existirem.
  * Desenvolvimento no computador: arquivo .data/banco-local.json. Esse modo é recusado na Vercel,
  * para que nenhum lead real seja gravado num lugar que a equipe não enxerga.
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { neon } from "@neondatabase/serverless";
 
 export type Banco = {
   ler(chave: string): Promise<string | null>;
@@ -24,7 +26,7 @@ export type Banco = {
 
 export class BancoNaoConfigurado extends Error {
   constructor() {
-    super("Banco de dados não configurado: defina KV_REST_API_URL e KV_REST_API_TOKEN (Upstash Redis).");
+    super("Banco de dados não configurado: defina DATABASE_URL (Neon) ou as variáveis do Upstash Redis.");
   }
 }
 
@@ -59,6 +61,72 @@ function upstash(url: string, token: string): Banco {
     hApagar: async (t, id) => Number(await cmd("HDEL", t, id)) === 1,
   };
 }
+
+/* ───────── Postgres (Neon) ───────── */
+
+export type Consulta = (sql: string, valores?: unknown[]) => Promise<Record<string, unknown>[]>;
+
+const ESQUEMA = [
+  "CREATE TABLE IF NOT EXISTS giltec_chaves (chave text PRIMARY KEY, valor text NOT NULL, expira timestamptz NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS giltec_registros (tabela text NOT NULL, id text NOT NULL, valor text NOT NULL, PRIMARY KEY (tabela, id))",
+];
+
+export function postgres(consulta: Consulta): Banco {
+  let pronto: Promise<void> | null = null;
+
+  // cria as tabelas no primeiro uso; se falhar, tenta de novo no pedido seguinte
+  const preparar = () =>
+    (pronto ??= (async () => {
+      for (const sql of ESQUEMA) await consulta(sql);
+    })().catch((e) => {
+      pronto = null;
+      throw e;
+    }));
+
+  const q = async (sql: string, valores: unknown[]) => {
+    await preparar();
+    return consulta(sql, valores);
+  };
+  const texto = (linhas: Record<string, unknown>[]) => (linhas.length ? String(linhas[0].valor) : null);
+
+  return {
+    ler: async (k) => texto(await q("SELECT valor FROM giltec_chaves WHERE chave = $1 AND expira > now()", [k])),
+    gravar: async (k, v, s) => {
+      await q("DELETE FROM giltec_chaves WHERE expira <= now()", []);
+      await q(
+        "INSERT INTO giltec_chaves (chave, valor, expira) VALUES ($1, $2, now() + make_interval(secs => $3)) ON CONFLICT (chave) DO UPDATE SET valor = EXCLUDED.valor, expira = EXCLUDED.expira",
+        [k, v, s],
+      );
+    },
+    apagar: async (k) => void (await q("DELETE FROM giltec_chaves WHERE chave = $1", [k])),
+    contar: async (k, s) =>
+      Number(
+        texto(
+          await q(
+            "INSERT INTO giltec_chaves AS c (chave, valor, expira) VALUES ($1, '1', now() + make_interval(secs => $2)) ON CONFLICT (chave) DO UPDATE SET valor = CASE WHEN c.expira > now() THEN (c.valor::int + 1)::text ELSE '1' END, expira = CASE WHEN c.expira > now() THEN c.expira ELSE EXCLUDED.expira END RETURNING valor",
+            [k, s],
+          ),
+        ),
+      ),
+    hLer: async (t, id) => texto(await q("SELECT valor FROM giltec_registros WHERE tabela = $1 AND id = $2", [t, id])),
+    hTodos: async (t) => (await q("SELECT valor FROM giltec_registros WHERE tabela = $1", [t])).map((l) => String(l.valor)),
+    hGravar: async (t, id, v) =>
+      void (await q(
+        "INSERT INTO giltec_registros (tabela, id, valor) VALUES ($1, $2, $3) ON CONFLICT (tabela, id) DO UPDATE SET valor = EXCLUDED.valor",
+        [t, id, v],
+      )),
+    hTrocar: async (t, id, antigo, novo) =>
+      (await q("UPDATE giltec_registros SET valor = $4 WHERE tabela = $1 AND id = $2 AND valor = $3 RETURNING id", [t, id, antigo, novo])).length === 1,
+    hApagar: async (t, id) => (await q("DELETE FROM giltec_registros WHERE tabela = $1 AND id = $2 RETURNING id", [t, id])).length === 1,
+  };
+}
+
+function consultaNeon(url: string): Consulta {
+  const sql = neon(url);
+  return (texto, valores = []) => sql.query(texto, valores, { fetchOptions: { signal: AbortSignal.timeout(10_000) } });
+}
+
+let bancoPostgres: Banco | null = null;
 
 /* ───────── arquivo local (somente no computador) ───────── */
 
@@ -131,6 +199,9 @@ export function banco(): Banco {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) return upstash(url, token);
+
+  const urlPostgres = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (urlPostgres) return (bancoPostgres ??= postgres(consultaNeon(urlPostgres)));
 
   const permiteLocal = !process.env.VERCEL && (process.env.NODE_ENV !== "production" || process.env.GILTEC_DB_LOCAL === "1");
   if (permiteLocal) return local();
