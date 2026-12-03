@@ -46,10 +46,9 @@ export const seo = {
 
 export const menu = [
   { rotulo: "VRF", href: "#vrf" },
-  { rotulo: "Soluções", href: "#solucoes" },
-  { rotulo: "Para quem", href: "#segmentos" },
-  { rotulo: "Obras", href: "#obras" },
-  { rotulo: "Lojas", href: "#lojas" },
+  { rotulo: "Produtos", href: "#produtos" },
+  { rotulo: "Linha Branca", href: "#linha-branca" },
+  { rotulo: "Agendar Visita", href: "#agendar" },
   { rotulo: "Contato", href: "#contato" },
 ];
 
@@ -57,7 +56,7 @@ export const hero = {
   selo: "Giltec Climatização · Desde 1991",
   titulo: "Sistema VRF e climatização completa, do projeto à manutenção.",
   sub: "Venda, instalação e manutenção de ar condicionado, linha branca e Sistema VRF para condomínios, empresas e residências. Mais de 30 anos no Litoral Norte Gaúcho.",
-  ctaPrimario: { rotulo: "Solicitar projeto VRF", href: links.contato },
+  ctaPrimario: { rotulo: "Solicitar avaliação técnica para VRF" },
   ctaSecundario: { rotulo: "Falar com especialista", href: links.contato },
   /**
    * Foto da pessoa SEM FUNDO (PNG/WebP com transparência). Basta colocar o arquivo em
@@ -68,10 +67,10 @@ export const hero = {
   fotoAlt: "[PREENCHER: nome e cargo da pessoa da foto]",
   chips: [
     { rotulo: "Sistema VRF", href: "#vrf" },
-    { rotulo: "Venda de ar condicionado", href: "#solucoes" },
+    { rotulo: "Venda de ar condicionado", href: "#produtos" },
     { rotulo: "Instalação", href: "#solucoes" },
     { rotulo: "Manutenção", href: "#solucoes" },
-    { rotulo: "Linha branca", href: "#solucoes" },
+    { rotulo: "Linha branca", href: "#linha-branca" },
   ],
 };
 
@@ -129,7 +128,30 @@ export const vrf = {
       { criterio: "Controle", split: "Controle remoto por aparelho", vrf: "Individual por ambiente + gestão central" },
     ],
   },
-  cta: { rotulo: "Quero avaliar meu prédio para VRF", href: links.contato },
+  cta: { rotulo: "Solicitar avaliação técnica para VRF" },
+  /** Explicação completa, voltada a quem decide: empresário, síndico e administrador. */
+  detalhes: {
+    etiqueta: "Para empresários, síndicos e administradores",
+    titulo: "VRF explicado sem complicação",
+    explicacao: [
+      "Em vez de um aparelho completo, com a própria caixa do lado de fora, para cada sala, o VRF usa poucas unidades externas que atendem vários ambientes ao mesmo tempo.",
+      "O sistema percebe quanto cada ambiente precisa e envia só essa quantidade de fluido refrigerante. Cada um fica na temperatura escolhida, e a potência acompanha o uso real.",
+    ],
+    beneficios: [
+      { icone: "economia", titulo: "Economia de energia", texto: "A tecnologia inverter ajusta a potência à necessidade real, sem o liga e desliga dos picos de consumo." },
+      { icone: "controle", titulo: "Controle individual por ambiente", texto: "Cada sala, apartamento ou consultório escolhe a própria temperatura." },
+      { icone: "espaco", titulo: "Menos espaço com equipamentos", texto: "Poucas unidades externas no lugar de uma por ambiente: fachada, sacadas e áreas técnicas mais livres." },
+      { icone: "vrf", titulo: "Feito para operações maiores", texto: "Ideal para prédios, empresas, hotéis, clínicas e condomínios." },
+    ],
+    indicadoTitulo: "Para quem é indicado",
+    indicado: [
+      { nome: "Condomínios e prédios", texto: "Para o síndico e a administradora: fachada preservada, áreas comuns confortáveis e manutenção concentrada num só sistema." },
+      { nome: "Empresas", texto: "Para o empresário: conforto para clientes e equipe, com consumo ajustado ao movimento de cada ambiente." },
+      { nome: "Hotéis", texto: "Cada quarto com a sua temperatura, sem uma fileira de aparelhos na fachada." },
+      { nome: "Clínicas", texto: "Salas com necessidades diferentes, cada uma ajustada de forma independente." },
+    ],
+    chamada: "A avaliação técnica mostra se o VRF é a solução certa para o seu prédio ou empresa.",
+  },
 };
 
 export const segmentos = {
@@ -163,6 +185,76 @@ export const segmentos = {
   ],
 };
 
+/** PRODUTOS E SOLUÇÕES. `servico` e `produto` chegam preenchidos no formulário. */
+export const produtos = {
+  etiqueta: "Produtos e soluções",
+  titulo: "Climatização para cada tipo de ambiente",
+  sub: "A Giltec ajuda a escolher o equipamento certo. O Sistema VRF é o nosso carro-chefe.",
+  botao: "Quero um orçamento",
+  itens: [
+    {
+      id: "vrf", icone: "vrf", nome: "Sistema VRF", destaque: true, servico: "vrf", produto: "Sistema VRF",
+      texto: "Sistema central com controle individual: poucas unidades externas atendendo muitos ambientes, com economia de energia.",
+      usos: ["Comercial", "Condomínio"],
+    },
+    {
+      id: "split", icone: "instalacao", nome: "Ar-condicionado split", destaque: false, servico: "instalacao", produto: "Ar-condicionado split",
+      texto: "Uma unidade interna e uma externa. A solução prática para climatizar um ambiente.",
+      usos: ["Residencial", "Comercial"],
+    },
+    {
+      id: "multi-split", icone: "multi-split", nome: "Multi-split", destaque: false, servico: "instalacao", produto: "Multi-split",
+      texto: "Uma unidade externa para dois ou mais ambientes, ocupando menos espaço do lado de fora.",
+      usos: ["Residencial", "Comercial"],
+    },
+    {
+      id: "cassete", icone: "cassete", nome: "Cassete", destaque: false, servico: "instalacao", produto: "Ar-condicionado cassete",
+      texto: "Embutido no forro, distribui o ar em várias direções e deixa as paredes livres.",
+      usos: ["Comercial", "Condomínio"],
+    },
+    {
+      id: "piso-teto", icone: "piso-teto", nome: "Piso-teto", destaque: false, servico: "instalacao", produto: "Ar-condicionado piso-teto",
+      texto: "Fica junto ao piso ou sob o teto. Indicado para salões e ambientes amplos.",
+      usos: ["Comercial", "Condomínio"],
+    },
+    {
+      id: "comercial", icone: "comercial", nome: "Equipamentos comerciais", destaque: false, servico: "outro", produto: "Equipamentos para ambientes comerciais",
+      texto: "Soluções dimensionadas para lojas, restaurantes, escritórios e outros espaços de grande circulação.",
+      usos: ["Comercial"],
+    },
+  ],
+} as const;
+
+export const linhaBranca = {
+  etiqueta: "Assistência técnica",
+  titulo: "Conserto e Manutenção de Linha Branca",
+  sub: "Assistência técnica com mais de 30 anos de experiência, técnicos próprios e atendimento no Litoral Norte.",
+  destaques: [
+    { valor: "+30", rotulo: "anos de experiência" },
+    { valor: "Própria", rotulo: "equipe de técnicos" },
+    { valor: "Litoral Norte", rotulo: "atendimento com lojas em Osório e Imbé" },
+  ],
+  itens: [
+    { id: "geladeira", nome: "Geladeiras" },
+    { id: "freezer", nome: "Freezers" },
+    { id: "lavadora", nome: "Máquinas de lavar" },
+    { id: "lava-seca", nome: "Lava e seca" },
+    { id: "fogao", nome: "Fogões" },
+    { id: "microondas", nome: "Micro-ondas" },
+  ],
+  similares: "E outros eletrodomésticos similares.",
+  cta: "Solicitar conserto",
+};
+
+export const agendar = {
+  etiqueta: "Atendimento em todo o Litoral Norte",
+  titulo: "Agende sua visita técnica",
+  sub: "Preencha os dados e a equipe Giltec entra em contato para confirmar. Duas lojas, em Osório e Imbé, atendendo todo o Litoral Norte Gaúcho.",
+  sucesso: "Recebemos sua solicitação! A equipe Giltec vai entrar em contato para confirmar a visita.",
+  privacidade: "Seus dados são usados pela Giltec para atender a sua solicitação.",
+  botao: "Agendar visita",
+};
+
 export const servicos = {
   titulo: "Tudo em climatização, num só lugar",
   sub: "Do equipamento certo à manutenção que mantém tudo funcionando: venda, instalação, manutenção e linha branca com a mesma responsabilidade.",
@@ -172,7 +264,7 @@ export const servicos = {
     { id: "instalacao", nome: "Instalação", texto: "Split, multi-split, cassete e piso-teto, com tubulações e infraestrutura executadas com precisão." },
     { id: "manutencao", nome: "Manutenção preventiva e corretiva", texto: "Plano de manutenção e PMOC, conforme a legislação." },
     { id: "projeto", nome: "Projeto de climatização", texto: "Dimensionamento técnico sob medida para cada ambiente." },
-    { id: "linha-branca", nome: "Linha branca", texto: "Atendimento para produtos da linha branca. [PREENCHER: confirmar escopo — venda, assistência técnica ou ambos]" },
+    { id: "linha-branca", nome: "Linha branca", texto: "Conserto e manutenção de geladeiras, freezers, máquinas de lavar, fogões, micro-ondas e similares.", href: "#linha-branca" },
     { id: "higienizacao", nome: "Higienização", texto: "Ar limpo e equipamentos com desempenho de fábrica." },
     { id: "contratos", nome: "Contratos para condomínios", texto: "Acompanhamento recorrente com relatórios." },
   ],
@@ -236,12 +328,10 @@ export const lojas = {
 
 export const ctaFinal = {
   titulo: "Seu condomínio ou empresa merece um ar à altura.",
-  sub: "Fale com quem climatiza o Litoral Norte há mais de 30 anos.",
-  orcamento: { rotulo: "Solicitar orçamento", href: links.contato },
+  sub: "Fale com quem climatiza o Litoral Norte há mais de 30 anos, com lojas em Osório e Imbé.",
+  agendar: { rotulo: "Agende sua visita técnica" },
+  contato: { rotulo: "Falar com a Giltec", href: links.contato },
   instagram: { rotulo: "Instagram @giltecclimatizacao", href: links.instagram },
-  formulario: {
-    tipos: ["Condomínio", "Empresa", "Construtora", "Residencial"],
-  },
 };
 
 export const rodape = {

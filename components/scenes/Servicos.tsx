@@ -1,11 +1,24 @@
 "use client";
 
 import { servicos, vrf } from "@/lib/content";
-import { linkContato } from "@/lib/contato";
+import type { Servico } from "@/lib/leads";
 import { irPara } from "@/lib/lenis";
 import Icone from "@/components/ui/Icones";
+import BotaoAgendar from "@/components/ui/BotaoAgendar";
 import Titulo from "@/components/ui/Titulo";
 import Revela from "@/components/ui/Revela";
+
+// serviço que já chega selecionado no formulário
+const noFormulario: Record<string, Servico> = {
+  vrf: "vrf",
+  venda: "outro",
+  instalacao: "instalacao",
+  manutencao: "manutencao",
+  projeto: "outro",
+  "linha-branca": "linha-branca",
+  higienizacao: "manutencao",
+  contratos: "manutencao",
+};
 
 /** SOLUÇÕES. Grade comercial com tudo o que a Giltec faz; o Sistema VRF aparece em destaque. */
 export default function Servicos() {
@@ -48,17 +61,17 @@ export default function Servicos() {
                     <div className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
                       {"href" in s && s.href ? (
                         <a href={s.href} onClick={irPara(s.href)} className="text-white underline decoration-ciano decoration-2 underline-offset-[6px] transition-colors hover:text-ciano">
-                          Ver como funciona
+                          {s.id === "vrf" ? "Ver como funciona" : "Ver detalhes"}
                         </a>
                       ) : null}
-                      <a
-                        href={linkContato(`Olá! Gostaria de um orçamento de: ${s.nome}.`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <BotaoAgendar
+                        servico={noFormulario[s.id]}
+                        produto={s.id === "vrf" || s.id === "instalacao" || s.id === "manutencao" || s.id === "linha-branca" ? "" : s.nome}
+                        variante="livre"
                         className="text-ciano transition-colors hover:text-white"
                       >
                         Pedir orçamento →
-                      </a>
+                      </BotaoAgendar>
                     </div>
                   </article>
                 </Revela>

@@ -2,14 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { links, menu } from "@/lib/content";
-import { pegarLenis } from "@/lib/lenis";
+import { pegarLenis, rolarAte } from "@/lib/lenis";
 
 const IconeInstagram = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="4" />
     <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const IconeCadeado = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
   </svg>
 );
 
@@ -39,10 +47,8 @@ export default function Header() {
     if (!alvo) return;
     e.preventDefault();
     setAberto(false);
-    const lenis = pegarLenis();
-    lenis?.start();
-    if (lenis) lenis.scrollTo(alvo as HTMLElement, { duration: 1.8, offset: -40 });
-    else alvo.scrollIntoView({ behavior: "smooth" });
+    pegarLenis()?.start();
+    rolarAte(alvo as HTMLElement);
   };
 
   return (
@@ -81,13 +87,21 @@ export default function Header() {
           >
             <IconeInstagram />
           </a>
-          <a
-            href={links.contato}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-full bg-gelo px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-abismo shadow-[0_6px_24px_-6px_rgba(61,139,255,.8)] transition-transform hover:-translate-y-0.5 sm:inline-block"
+          <Link
+            href="/admin"
+            prefetch={false}
+            aria-label="Área administrativa"
+            className="hidden items-center gap-1.5 rounded-full border border-white/25 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-nevoa transition-colors hover:border-white/60 hover:text-white lg:flex"
           >
-            Orçamento
+            <IconeCadeado />
+            ADM
+          </Link>
+          <a
+            href="#agendar"
+            onClick={ir("#agendar")}
+            className="whitespace-nowrap rounded-full bg-gelo px-3.5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-abismo shadow-[0_6px_24px_-6px_rgba(61,139,255,.8)] transition-transform hover:-translate-y-0.5 sm:px-5 sm:text-[12px] sm:tracking-[0.14em]"
+          >
+            Agendar<span className="max-[359px]:hidden"> visita</span>
           </a>
           <button
             type="button"
@@ -119,13 +133,21 @@ export default function Header() {
           ))}
         </nav>
         <div className="mt-8 flex items-center gap-4">
-          <a href={links.contato} target="_blank" rel="noopener noreferrer" className="rounded-full bg-gelo px-6 py-3 text-sm font-bold uppercase tracking-widest text-abismo">
-            Orçamento
+          <a href="#agendar" onClick={ir("#agendar")} className="rounded-full bg-gelo px-6 py-3 text-sm font-bold uppercase tracking-widest text-abismo">
+            Agendar visita
           </a>
           <a href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Giltec" className="text-white">
             <IconeInstagram />
           </a>
         </div>
+        <Link
+          href="/admin"
+          prefetch={false}
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-bold uppercase tracking-widest text-nevoa"
+        >
+          <IconeCadeado />
+          Área ADM
+        </Link>
       </div>
     </header>
   );

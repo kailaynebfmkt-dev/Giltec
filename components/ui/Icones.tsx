@@ -79,6 +79,122 @@ const icones: Record<string, React.ReactNode> = {
       </g>
     </svg>
   ),
+  /* multi-split: uma unidade externa, duas internas */
+  "multi-split": (
+    <svg {...base}>
+      <rect x="8" y="14" width="36" height="16" rx="4" /><rect x="52" y="14" width="36" height="16" rx="4" />
+      <path d="M26 30v14h22v10M70 30v14H48" strokeDasharray="4 5" className="ic-fluxo" />
+      <rect x="22" y="54" width="52" height="30" rx="4" />
+      <g className="ic-gira" style={{ transformOrigin: "40px 69px" }}>
+        <circle cx="40" cy="69" r="9" /><path d="M40 60v18M31 69h18" />
+      </g>
+      <path d="M58 63h9M58 69h9M58 75h9" />
+    </svg>
+  ),
+  /* cassete de forro, soprando em quatro direções */
+  cassete: (
+    <svg {...base}>
+      <rect x="26" y="26" width="44" height="44" rx="6" /><rect x="38" y="38" width="20" height="20" rx="3" />
+      {["M48 20V8", "M48 76v12", "M20 48H8", "M76 48h12"].map((d, i) => (
+        <path key={d} d={d} strokeDasharray="3 4" className="ic-fluxo" style={{ animationDelay: `${i * 0.2}s` }} />
+      ))}
+      <circle cx="48" cy="48" r="2.4" fill="currentColor" className="ic-pisca" />
+    </svg>
+  ),
+  /* piso-teto */
+  "piso-teto": (
+    <svg {...base}>
+      <path d="M8 12h80M8 86h80" />
+      <rect x="18" y="52" width="46" height="34" rx="5" />
+      <path d="M26 62h30M26 70h30" />
+      <circle cx="55" cy="78" r="2.2" fill="currentColor" className="ic-pisca" />
+      {["M30 44c4-8 12-10 22-10", "M46 46c6-6 14-8 26-6"].map((d, i) => (
+        <path key={d} d={d} strokeDasharray="4 5" className="ic-fluxo" style={{ animationDelay: `${i * 0.3}s` }} />
+      ))}
+    </svg>
+  ),
+  /* fachada comercial climatizada */
+  comercial: (
+    <svg {...base}>
+      <path d="M12 36 20 16h56l8 20z" /><path d="M18 36v48h60V36" />
+      <rect x="40" y="56" width="16" height="28" /><rect x="25" y="46" width="10" height="14" /><rect x="61" y="46" width="10" height="14" />
+      <path d="M8 84h80" />
+      <circle cx="48" cy="26" r="3" fill="currentColor" className="ic-pisca" />
+    </svg>
+  ),
+  /* economia de energia: raio */
+  economia: (
+    <svg {...base}>
+      <path d="M54 10 24 54h22l-6 32 32-46H50z" className="ic-desenha" pathLength={1} />
+      <path d="M74 66v16M68 76l6 6 6-6" className="ic-pisca" />
+    </svg>
+  ),
+  /* controle individual: termômetro e ajustes */
+  controle: (
+    <svg {...base}>
+      <path d="M26 58V20a8 8 0 0 1 16 0v38a16 16 0 1 1-16 0z" />
+      <path d="M34 66V34" strokeWidth="4" className="ic-pisca" />
+      <path d="M58 24h26M58 46h26M58 68h26" />
+      {[[66, 24], [78, 46], [64, 68]].map(([x, y], i) => (
+        <circle key={y} cx={x} cy={y} r="5" fill="currentColor" className="ic-pisca" style={{ animationDelay: `${i * 0.35}s` }} />
+      ))}
+    </svg>
+  ),
+  /* menos espaço ocupado */
+  espaco: (
+    <svg {...base}>
+      <rect x="14" y="14" width="68" height="68" rx="5" strokeDasharray="5 6" className="ic-fluxo" />
+      <rect x="34" y="34" width="28" height="28" rx="3" />
+      <path d="M20 20l9 9M29 21v8h-8M76 20l-9 9M67 21v8h8M20 76l9-9M21 67h8v8M76 76l-9-9M75 67h-8v8" />
+    </svg>
+  ),
+  /* geladeira */
+  geladeira: (
+    <svg {...base}>
+      <rect x="28" y="8" width="40" height="80" rx="6" /><path d="M28 38h40" />
+      <path d="M36 20v10M36 48v16" strokeWidth="3.4" />
+      <circle cx="58" cy="23" r="2.4" fill="currentColor" className="ic-pisca" />
+    </svg>
+  ),
+  /* freezer horizontal */
+  freezer: (
+    <svg {...base}>
+      <rect x="10" y="34" width="76" height="44" rx="6" /><path d="M10 46h76M40 40h16M20 78v8M76 78v8" />
+      <g className="ic-gira-lento" style={{ transformOrigin: "48px 62px" }}>
+        <path d="M48 52v20M39 57l18 10M57 57 39 67" />
+      </g>
+      <path d="M30 14v12M24 20h12M66 18v10M61 23h10" className="ic-pisca" />
+    </svg>
+  ),
+  /* lava e seca */
+  "lava-seca": (
+    <svg {...base}>
+      <rect x="20" y="10" width="56" height="76" rx="6" /><path d="M20 26h56" />
+      <circle cx="32" cy="18" r="2" fill="currentColor" /><circle cx="42" cy="18" r="2" fill="currentColor" className="ic-pisca" />
+      <circle cx="48" cy="56" r="20" />
+      <g className="ic-gira" style={{ transformOrigin: "48px 56px" }}>
+        <path d="M48 42a14 14 0 0 1 12 7M48 70a14 14 0 0 1-12-7" />
+      </g>
+      <path d="M44 62c-3-4 3-6 0-11M53 62c-3-4 3-6 0-11" className="ic-pisca" />
+    </svg>
+  ),
+  /* fogão */
+  fogao: (
+    <svg {...base}>
+      <rect x="18" y="30" width="60" height="56" rx="5" /><path d="M18 46h60" /><rect x="28" y="56" width="40" height="20" rx="3" />
+      <circle cx="30" cy="38" r="2.4" fill="currentColor" /><circle cx="48" cy="38" r="2.4" fill="currentColor" /><circle cx="66" cy="38" r="2.4" fill="currentColor" />
+      <path d="M32 24c-4-5 4-8 0-14M48 24c-4-5 4-8 0-14M64 24c-4-5 4-8 0-14" className="ic-pisca" />
+    </svg>
+  ),
+  /* micro-ondas */
+  microondas: (
+    <svg {...base}>
+      <rect x="8" y="22" width="80" height="52" rx="6" /><rect x="16" y="30" width="48" height="36" rx="3" />
+      <path d="M74 34h6M74 44h6M18 74v6M78 74v6" />
+      <circle cx="77" cy="58" r="4" />
+      <path d="M28 48c4-8 8 8 12 0s8 8 12 0" className="ic-fluxo" strokeDasharray="5 4" />
+    </svg>
+  ),
   /* gota de higienização */
   higienizacao: (
     <svg {...base}>

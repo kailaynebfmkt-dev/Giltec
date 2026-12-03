@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
-import { links, marca, schemaLojas, seo } from "@/lib/content";
-import Header from "@/components/ui/Header";
-import Letterbox from "@/components/ui/Letterbox";
-import CustomCursor from "@/components/ui/CustomCursor";
-import FloatingContact from "@/components/ui/FloatingContact";
-import SmoothScroll from "@/components/ui/SmoothScroll";
+import { marca, seo } from "@/lib/content";
 
 const titulo = Inter_Tight({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-titulo", display: "swap" });
 const texto = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-texto", display: "swap" });
@@ -33,44 +28,11 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": schemaLojas.map((l) => ({
-    "@type": ["HVACBusiness", "LocalBusiness"],
-    name: l.nome,
-    description: seo.description,
-    foundingDate: String(marca.desde),
-    url: "https://giltec.com.br", // [PLACEHOLDER]
-    sameAs: [links.instagram, links.contato],
-    hasMap: l.mapa,
-    address: { "@type": "PostalAddress", addressLocality: l.cidade, addressRegion: l.estado, addressCountry: "BR" },
-    areaServed: ["Osório", "Imbé", "Tramandaí", "Litoral Norte do Rio Grande do Sul"],
-  })),
-};
-
+/** Base comum. Os efeitos de "filme" do site ficam em app/(site)/layout.tsx; o painel /admin não os usa. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${titulo.variable} ${texto.variable} ${display.variable}`}>
-      <body>
-        <a href="#conteudo" className="sr-only-skip">
-          Ir para o conteúdo
-        </a>
-        <SmoothScroll />
-        <Header />
-        <main id="conteudo">{children}</main>
-
-        {/* camadas globais de "filme" */}
-        <div className="vignette" aria-hidden="true" />
-        <div className="grain" aria-hidden="true" />
-        <Letterbox />
-        <CustomCursor />
-        <FloatingContact />
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

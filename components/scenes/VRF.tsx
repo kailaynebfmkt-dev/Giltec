@@ -7,8 +7,9 @@ import { detectarPerfil, type Perfil } from "@/lib/gpu";
 import { cena } from "@/lib/scrollState";
 import { BEATS } from "@/lib/vrf";
 import { vrf } from "@/lib/content";
-import Button from "@/components/ui/Button";
+import BotaoAgendar from "@/components/ui/BotaoAgendar";
 import Revela from "@/components/ui/Revela";
+import VRFDetalhes from "./VRFDetalhes";
 
 const VRFCanvas = dynamic(() => import("@/components/three/VRFCanvas"), { ssr: false });
 
@@ -152,7 +153,7 @@ function Comparativo() {
         </p>
 
         <div className="mt-12">
-          <Button href={vrf.cta.href}>{vrf.cta.rotulo}</Button>
+          <BotaoAgendar servico="vrf">{vrf.cta.rotulo}</BotaoAgendar>
         </div>
       </div>
     </div>
@@ -295,6 +296,7 @@ export default function VRF() {
         </div>
       )}
 
+      <VRFDetalhes />
       <Comparativo />
     </section>
   );

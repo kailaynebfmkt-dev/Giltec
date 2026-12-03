@@ -30,14 +30,40 @@ export function iniciarLenis() {
   return lenis;
 }
 
+const FOLGA = 40; // distância entre o topo da tela e a seção
+
+/**
+ * Rola até a seção. Algumas seções do caminho só ganham a altura real quando chegam perto da tela
+ * (content-visibility), o que desloca o destino: por isso a posição é conferida na chegada.
+ */
+export function rolarAte(alvo: HTMLElement) {
+  if (!instancia) {
+    alvo.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  const rolar = (duration: number, correcoes: number) => {
+    instancia?.resize();
+    instancia?.scrollTo(alvo, {
+      duration,
+      offset: -FOLGA,
+      onComplete: () => {
+        // espera o navegador recalcular o layout antes de medir
+        setTimeout(() => {
+          if (correcoes > 0 && Math.abs(alvo.getBoundingClientRect().top - FOLGA) > 6) rolar(0.7, correcoes - 1);
+        }, 120);
+      },
+    });
+  };
+  rolar(1.8, 3);
+}
+
 /** onClick para links de âncora (#id): rola até a seção com a suavidade do Lenis. */
 export function irPara(href: string) {
   return (e: { preventDefault: () => void }) => {
-    const alvo = document.querySelector(href);
+    const alvo = document.querySelector<HTMLElement>(href);
     if (!alvo) return;
     e.preventDefault();
-    if (instancia) instancia.scrollTo(alvo as HTMLElement, { duration: 1.8, offset: -40 });
-    else alvo.scrollIntoView({ behavior: "smooth" });
+    rolarAte(alvo);
   };
 }
 

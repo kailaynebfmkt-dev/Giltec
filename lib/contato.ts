@@ -5,5 +5,3 @@ export function linkContato(mensagem: string) {
   if (whatsappNumero) return `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
   return links.contato;
 }
-
-export const temWhatsapp = () => Boolean(whatsappNumero);

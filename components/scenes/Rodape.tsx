@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { links, lojas, marca, rodape } from "@/lib/content";
+import BotaoAgendar from "@/components/ui/BotaoAgendar";
 import Revela from "@/components/ui/Revela";
 
 /** RODAPÉ — logo Giltec, links e créditos. */
@@ -37,7 +39,8 @@ export default function Rodape() {
           <div>
             <h2 className="mb-4 font-mono text-[11px] font-normal uppercase tracking-[0.25em] text-ciano">Contato</h2>
             <ul className="space-y-2.5">
-              <li><a href={links.contato} target="_blank" rel="noopener noreferrer" className={link}>Solicitar orçamento</a></li>
+              <li><BotaoAgendar variante="livre" className={link}>Agendar visita técnica</BotaoAgendar></li>
+              <li><a href={links.contato} target="_blank" rel="noopener noreferrer" className={link}>Falar com a Giltec</a></li>
               <li><a href={links.instagram} target="_blank" rel="noopener noreferrer" className={link}>Instagram @giltecclimatizacao</a></li>
             </ul>
           </div>
@@ -50,6 +53,9 @@ export default function Rodape() {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-nevoa/70 sm:flex-row sm:pr-24">
           <p>© <span ref={anoEl}>2026</span> {marca.nome}. Todos os direitos reservados.</p>
           <p>{marca.credito}</p>
+          <Link href="/admin" prefetch={false} className="text-[10px] text-nevoa/60 transition-colors hover:text-white">
+            Área administrativa
+          </Link>
         </div>
       </div>
     </footer>

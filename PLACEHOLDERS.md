@@ -7,14 +7,17 @@ Todo o texto fica em `lib/content.ts` (sem mexer em componentes). Itens marcados
 |---|---|---|
 | Hero | **Foto da pessoa sem fundo** (PNG/WebP com transparência). Hoje aparece um espaço reservado | salvar como `public/pessoa.png` (ou `pessoa.webp`) e rodar o site de novo; preencher `hero.fotoAlt` com nome e cargo |
 | VRF | "até 30–40% menos consumo" é referência de mercado — o cliente valida; as barras 100% × ~65% são ilustrativas | `vrf.beats[1]` e `vrf.comparativo` / `components/scenes/VRF.tsx` |
-| Soluções | Escopo da **linha branca**: venda, assistência técnica ou ambos (o card traz `[PREENCHER]`) | `servicos.itens` (id `linha-branca`) |
+| Produtos | Cliente aprova as descrições e o "Indicado para" de cada produto | `produtos.itens` |
+| VRF | Cliente aprova a explicação, os benefícios e os públicos | `vrf.detalhes` |
+| Formulário | Cliente aprova a frase de privacidade (e define uma política de privacidade, se tiver) | `agendar.privacidade` |
 | Obras | Fotos das instalações (hoje `[FOTO DA OBRA 01..08]`) | colocar em `public/obras/` e preencher `src` em `obras.frames` |
 | Depoimentos | Depoimentos reais, nome, cargo, cidade (hoje `[DEPOIMENTO REAL DO CLIENTE]`) | `depoimentos.itens` — não inventar |
 | Lojas | Endereço, telefone e horário das duas lojas | `lojas.itens` |
 | Lojas | Conferir se os links do Google Maps estão na ordem certa (Osório = 1º, Imbé = 2º) | `links.lojaOsorio` / `links.lojaImbe` |
-| Contato | Número de WhatsApp comercial (só dígitos, ex. `5551999999999`). Vazio = botões usam o link oficial beacons.ai e o formulário copia a mensagem | `whatsappNumero` |
+| Contato | Número de WhatsApp comercial (só dígitos, ex. `5551999999999`). Vazio = o botão flutuante de WhatsApp e os demais botões de contato abrem o link oficial beacons.ai | `whatsappNumero` |
 
 ## Técnico / marca
+- **Banco de dados dos leads:** conectar o Upstash Redis na Vercel e criar `ADMIN_MASTER_HASH` (passo a passo no `README.md`). Sem isso o formulário publicado não salva.
 - **Domínio final:** `metadataBase` em `app/layout.tsx` e `url` do JSON-LD (hoje `https://giltec.com.br`, placeholder).
 - **Endereço no JSON-LD:** adicionar rua/CEP/telefone das lojas em `app/layout.tsx` quando confirmados.
 - **Logo em alta / vetor (SVG):** a logo atual é um PNG 1080×1350 recortado (`public/logo`). Um SVG deixaria o 3D e o rodapé ainda mais nítidos.

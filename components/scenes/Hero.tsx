@@ -6,6 +6,7 @@ import { detectarPerfil, type Perfil } from "@/lib/gpu";
 import { hero } from "@/lib/content";
 import { irPara } from "@/lib/lenis";
 import Button from "@/components/ui/Button";
+import BotaoAgendar from "@/components/ui/BotaoAgendar";
 import BuildingNight from "./BuildingNight";
 
 const HeroCanvas = dynamic(() => import("@/components/three/HeroCanvas"), { ssr: false });
@@ -172,7 +173,7 @@ export default function Hero({ foto: arquivo }: { foto: string | null }) {
           </p>
 
           <div className="t-entra mt-6 flex flex-wrap gap-3 max-md:flex-col max-md:items-stretch md:mt-7 md:gap-4" style={{ ["--d" as string]: "1.5s" }}>
-            <Button href={hero.ctaPrimario.href}>{hero.ctaPrimario.rotulo}</Button>
+            <BotaoAgendar servico="vrf">{hero.ctaPrimario.rotulo}</BotaoAgendar>
             <Button href={hero.ctaSecundario.href} variante="secundario">
               {hero.ctaSecundario.rotulo}
             </Button>

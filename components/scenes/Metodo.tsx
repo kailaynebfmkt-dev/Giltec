@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { metodo } from "@/lib/content";
+import BotaoAgendar from "@/components/ui/BotaoAgendar";
 import Titulo from "@/components/ui/Titulo";
 
 /** Cristal de gelo que "congela" a etapa concluída. */
@@ -91,6 +92,10 @@ export default function Metodo() {
               </li>
             ))}
           </ol>
+        </div>
+
+        <div className="mt-12 flex justify-center max-sm:flex-col">
+          <BotaoAgendar>Começar pela visita técnica</BotaoAgendar>
         </div>
       </div>
     </section>
