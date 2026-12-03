@@ -213,7 +213,7 @@ export default function Agendar() {
             <div className="md:col-span-3">{opcoes("turno", TURNOS, "Turno preferido")}</div>
 
             <div className="md:col-span-6">
-              <label className={rotulo} htmlFor="v-observacoes">Observações / descrição do problema (opcional)</label>
+              <label className={rotulo} htmlFor="v-observacoes">Escreva o que você precisa (opcional)</label>
               <textarea {...props("observacoes")} rows={4} maxLength={1000} />
             </div>
 

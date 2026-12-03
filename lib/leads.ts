@@ -11,9 +11,10 @@ export const TIPOS_CLIENTE = [
 
 export const SERVICOS = [
   { id: "vrf", rotulo: "VRF" },
+  { id: "climatizacao", rotulo: "Climatização" },
+  { id: "linha-branca", rotulo: "Linha branca" },
   { id: "instalacao", rotulo: "Instalação de ar-condicionado" },
   { id: "manutencao", rotulo: "Manutenção de ar-condicionado" },
-  { id: "linha-branca", rotulo: "Conserto de linha branca" },
   { id: "outro", rotulo: "Outro" },
 ] as const;
 

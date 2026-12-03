@@ -223,7 +223,7 @@ export default function Leads({ master, aoCair }: { master: boolean; aoCair: (m:
             <table className="w-full text-left text-sm">
               <thead className="font-mono text-[10px] uppercase tracking-[0.14em] text-nevoa">
                 <tr>
-                  {["Cadastro", "Cliente", "Endereço", "Tipo", "Serviço", "Visita preferida", "Observações", "Status", "Ações"].map((t) => (
+                  {["Cadastro", "Cliente", "Endereço", "Tipo", "Serviço", "Visita preferida", "O que o cliente precisa", "Status", "Ações"].map((t) => (
                     <th key={t} scope="col" className="px-3 py-3 font-normal">{t}</th>
                   ))}
                 </tr>
@@ -265,7 +265,7 @@ export default function Leads({ master, aoCair }: { master: boolean; aoCair: (m:
                   <dt className="text-nevoa/70">Visita</dt><dd>{dataBR(l.data)} · {rotuloDe(TURNOS, l.turno)}</dd>
                   <dt className="text-nevoa/70">Cliente</dt><dd>{rotuloDe(TIPOS_CLIENTE, l.tipoCliente)}</dd>
                   <dt className="text-nevoa/70">Endereço</dt><dd className="break-words">{endereco(l)}</dd>
-                  {l.observacoes ? (<><dt className="text-nevoa/70">Obs.</dt><dd className="whitespace-pre-line break-words">{l.observacoes}</dd></>) : null}
+                  {l.observacoes ? (<><dt className="text-nevoa/70">Pedido</dt><dd className="whitespace-pre-line break-words">{l.observacoes}</dd></>) : null}
                 </dl>
                 <div className="mt-auto flex flex-col gap-3">
                   {seletorStatus(l)}
